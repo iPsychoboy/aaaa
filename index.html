@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>كل عام وانتِ بخير</title>
+    <style>
+        /* تعريف الخطوط الخاصة بك والمرفوعة في مجلد الموقع */
+        @font-face {
+            font-family: 'MainCustomFont';
+            src: url('font2.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'SecondaryCustomFont';
+            src: url('font3.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        :root {
+            --dark-pink: #B56576;
+            --white: #FFFFFF;
+            --screen-width: 100vw;
+            --screen-height: 100vh;
+        }
+
+        body, html { 
+            margin: 0; padding: 0; width: 100%; height: 100%; 
+            font-family: 'MainCustomFont', sans-serif; overflow: hidden;
+            direction: rtl; text-align: right;
+            background-color: #FAFAFA;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* نافذة التريك الأولية بالخط الأساسي */
+        .start-alert {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 280px; background: rgba(255, 255, 255, 0.98); 
+            border-radius: 16px; text-align: center; z-index: 9999;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2); padding-top: 25px; overflow: hidden;
+            font-family: 'MainCustomFont', sans-serif;
+        }
+        .alert-title { color: var(--dark-pink); font-weight: bold; margin-bottom: 20px; font-size: 1.2rem; }
+        .alert-btns { display: flex; border-top: 1px solid #ECEFF1; }
+        .alert-btn { 
+            flex: 1; padding: 14px; cursor: pointer; 
+            color: #007AFF; font-weight: bold; border-right: 1px solid #ECEFF1;
+            font-size: 1.1rem; transition: background 0.2s; text-align: center;
+        }
+        .alert-btn:last-child { border-right: none; }
+        .alert-btn:active { background: #F5F5F5; }
+
+        /* الواجهة الرئيسية المقفلة على مقاس آيفون 15 برو */
+        .main-screen {
+            position: relative; width: var(--screen-width); height: var(--screen-height);
+            background: url('main_bg.png') no-repeat center center;
+            background-size: cover; transition: filter 0.4s ease;
+            display: flex; flex-direction: column; align-items: center; box-sizing: border-box;
+        }
+
+        /* تعديل البلور بطلبك ليكون خفيف وناعم جداً ومثالي (2px) */
+        .blur { filter: blur(2px); pointer-events: none; }
+
+        /* حركة الوزة/البجع العلوي */
+        .top-swans {
+            width: 160px; height: auto; margin-top: 35px; z-index: 2;
+            animation: swanFloat 4s ease-in-out infinite;
+        }
+        @keyframes swanFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-6px) scale(1.02); }
+        }
+
+        /* نصوص المعايدة والقصة فوق الخلفية الزيتية */
+        .greeting-text-box {
+            text-align: center; margin-top: 15px; padding: 0 25px; z-index: 2;
+        }
+        .greeting-main-title { 
+            font-family: 'MainCustomFont', sans-serif; font-size: 2.2rem; 
+            color: #4A3E3D; margin-bottom: 10px; font-weight: bold; 
+        }
+        .greeting-story { 
+            font-family: 'SecondaryCustomFont', serif; font-size: 1.25rem; 
+            line-height: 1.6; color: #3E3433; max-width: 320px; margin: 0 auto; 
+        }
+
+        /* زر قلب البجعة السفلي بالخط الرئيسي وتأثير عند الضغط التفاعلي */
+        .swan-trigger {
+            position: absolute; bottom: 16%; left: 50%; transform: translateX(-50%);
+            width: 95px; cursor: pointer; transition: transform 0.2s ease;
+            display: flex; flex-direction: column; align-items: center; gap: 4px; z-index: 2;
+        }
+        .swan-trigger img { width: 100%; height: auto; }
+        .swan-trigger span { font-family: 'MainCustomFont', sans-serif; color: #4A3E3D; font-weight: bold; font-size: 0.95rem; }
+        .swan-trigger:active { transform: translateX(-50%) scale(1.15); }
+
+        /* منطقة السيف سفلي يمين بالخط الرئيسي */
+        .action-zone {
+            position: absolute; bottom: 3%; right: 5%;
+            display: flex; flex-direction: column; align-items: center; gap: 3px;
+            cursor: pointer; z-index: 2;
+        }
+        .sword-img {
+            width: 50px; height: auto;
+            animation: swordWobble 1.5s infinite ease-in-out;
+        }
+        @keyframes swordWobble {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-12deg) translateY(-2px); }
+        }
+        .zone-text { font-family: 'MainCustomFont', sans-serif; color: #333; font-weight: bold; font-size: 0.9rem; }
+
+        /* النوافذ المنبثقة Overlays */
+        .overlay-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            display: none; background: rgba(0, 0, 0, 0.25); backdrop-filter: blur(8px);
+            z-index: 100; justify-content: center; align-items: center;
+        }
+
+        /* كارت الرسالة بالطول */
+        .letter-card {
+            width: 90%; max-width: 360px; height: 72vh;
+            background: url('card_bg.png') no-repeat center center;
+            background-size: cover; border-radius: 20px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.2);
+            position: relative; display: flex; flex-direction: column; box-sizing: border-box;
+        }
+        .letter-title-custom {
+            font-family: 'MainCustomFont', sans-serif; font-size: 1.4rem; color: var(--dark-pink);
+            font-weight: bold; position: absolute; top: 46%; right: 35px;
+        }
+        /* صندوق الرسالة الطولي والمنساب تحت بعض بدون تشكيل */
+        .letter-text-box {
+            margin-top: 55%; padding: 0 32px; height: auto; max-height: 38%;
+            font-family: 'SecondaryCustomFont', serif; font-size: 1.15rem; line-height: 1.5;
+            color: #2b2b2b; overflow: visible; text-align: center; word-break: break-word;
+        }
+
+        /* كارت صفحة الذبح بالخلفية المحددة آيفون 15 برو */
+        .slaughter-card {
+            width: 90%; max-width: 360px; height: 75vh; 
+            background: url('slaughter_bg.png') no-repeat center center; background-size: cover;
+            border-radius: 24px; box-shadow: 0 25px 55px rgba(0,0,0,0.25);
+            padding: 20px; box-sizing: border-box;
+            position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+        }
+
+        /* نص التوجيه بالخط الرئيسي وبدون فريم */
+        .slaughter-instruction {
+            font-family: 'MainCustomFont', sans-serif; font-size: 1.2rem; font-weight: bold; 
+            color: #4A3E3D; text-align: center; margin-top: 15px;
+            text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+        }
+
+        /* مسرح التفاعل للذبح الحركي */
+        .slaughter-theater {
+            position: relative; width: 100%; height: 240px; margin-top: 10px; overflow: visible;
+        }
+
+        .lamb-container {
+            position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+            width: 160px; height: 160px;
+        }
+        .lamb-body { position: absolute; bottom: 0; left: 0; width: 100%; height: auto; transition: transform 0.6s ease; z-index: 1; }
+        .lamb-head { 
+            position: absolute; top: -5px; left: 38px; width: 70px; height: auto; 
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 2; 
+        }
+
+        /* السيف المهاجم التفاعلي (السيف الثاني) مع أنيميشن التنبيه */
+        .slaughter-sword {
+            position: absolute; bottom: 10px; right: 10px; width: 55px; height: auto;
+            cursor: pointer; z-index: 10;
+            animation: swordWobble 1.2s infinite ease-in-out;
+        }
+
+        /* أنيميشن ضربة السيف */
+        @keyframes swordStrike {
+            0% { bottom: 10px; right: 10px; transform: scale(1) rotate(0deg); }
+            40% { bottom: 100px; right: 65px; transform: scale(1.2) rotate(-45deg); }
+            70% { bottom: 100px; right: 65px; transform: scale(1.2) rotate(-15deg); }
+            100% { bottom: 10px; right: 10px; transform: scale(0) rotate(0deg); opacity: 0; }
+        }
+        .sword-attacking { animation: swordStrike 0.6s forwards ease-in-out; }
+
+        /* تأثير التفرق والميلان المتناسق للرأس والجسم للداخل */
+        .theater-slaughtered .lamb-head { transform: translate(-50px, -20px) rotate(-45deg); }
+        .theater-slaughtered .lamb-body { transform: rotate(12deg) scale(0.95); }
+
+        /* صندوق الميم المعدل ومكانه بالأسفل تحت مسرح الذبح */
+        .meme-result-box {
+            display: none; flex-direction: column; align-items: center; gap: 8px;
+            position: absolute; bottom: 12%; left: 50%; transform: translateX(-50%); width: 90%;
+            animation: memePop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; z-index: 15;
+        }
+        @keyframes memePop { from { transform: translateX(-50%) scale(0); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
+        
+        .meme-pic { width: 145px; height: auto; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
+        
+        /* تعديل اللون ليكون بني داكن فخم ومتناسق تماماً */
+        .meme-congratulation { 
+            font-family: 'SecondaryCustomFont', serif; 
+            font-size: 1.3rem; 
+            color: #4A3E3D; 
+            text-align: center; 
+            text-shadow: 0 1px 2px white; 
+            font-weight: bold;
+        }
+
+        /* أزرار العودة الراقية بالخط الرئيسي وبدون فريمات وحجم أصغر */
+        .back-btn-center {
+            background: none; border: none; color: var(--dark-pink); font-family: 'MainCustomFont', sans-serif;
+            font-size: 0.95rem; font-weight: bold; cursor: pointer; margin: 15px auto; display: block;
+        }
+
+        .back-btn-bottom-right {
+            position: absolute; bottom: 15px; right: 15px;
+            background: none; border: none; color: #555; font-family: 'MainCustomFont', sans-serif;
+            font-size: 0.85rem; font-weight: bold; cursor: pointer; z-index: 20;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="startAlert" class="start-alert">
+        <div class="alert-title">تحبني ؟</div>
+        <div class="alert-btns">
+            <div class="alert-btn" onclick="initExperience()">اي</div>
+            <div class="alert-btn" onclick="initExperience()">اي</div>
+        </div>
+    </div>
+
+    <div id="mainScreen" class="main-screen blur">
+        
+        <img src="top_swans.png" class="top-swans" alt="البجع العلوي">
+
+        <div class="greeting-text-box">
+            <div class="greeting-main-title">كل عام وأنتِ بخير</div>
+            <div class="greeting-story">
+                العَرَبُ قَدِيمًا كَانُوا يُسَمُّونَ البِنْتَ شَدِيدَةَ الجَمَالِ وَمُنِيرَةَ الوَجْهِ وَكَامِلَةَ الأَوْصَافِ بِاسْمِ "سَلِيلَةِ الشَّمْسِ" وَهَذَا الوَصْفُ شَاعِرِيٌّ جِدًّا وَمَعْنَاهُ ابْنَةُ الشَّمْسِ وَكَأَنَّ الشَّمْسَ وَرِثَتْهَا نُورَهَا وَكَمَالَهَا وَصُعُوبَةَ الوُصُولِ لَهَا وَبِهَذَا المَثَلِ قَالَ الشَّاعِرُ العَبَّاسِيُّ أَبُو تَمَّامٍ :<br>
+                "سَلِيلَ الشَّمْسِ أَنْتَ فَدَتْكَ نَفْسِي وَهَلْ لِسَلِيلِ شَمْسٍ مِنْ شَبِيهِ"<br>
+                وَكَأَنَّ أَبُو تَمَّامٍ سَافَرَ لِزَمَنِنَا هَذَا وَشَافَكِ
+            </div>
+        </div>
+        
+        <div class="swan-trigger" onclick="openLayer('letterUI')">
+            <img src="swan_button.png" alt="بجعة الرسالة">
+            <span>رسالة لك</span>
+        </div>
+
+        <div class="action-zone" onclick="openSlaughterPage()">
+            <img src="sword.png" class="sword-img" alt="سيف">
+            <span class="zone-text">هيا ندبح الدبيحه</span>
+        </div>
+    </div>
+
+    <div id="letterUI" class="overlay-screen">
+        <div class="letter-card">
+            <div class="letter-title-custom">إلى..</div>
+            <div class="letter-text-box">
+                السلام عليكم ورحمه الله وبركاته<br><br>
+                ريمة قلبي ذا ثاني عيد ثاني عيد وأنتي معي ثاني عيد كامل أعيشه ثاني عيد احتريه يجي عشان أهنيك فيه كل عام وأنتي بخير كل عام وأنتي حبيبتي وكل عام وكل عام وأنتي بين ضلوعي مسكنك وكل عام والقلب دارك وعين ديارك وكل عام وأنتي الفرحه الي ماتتكرر
+            </div>
+            <button class="back-btn-center" onclick="closeLayer('letterUI')">عودة للرئيسية</button>
+        </div>
+    </div>
+
+    <div id="slaughterUI" class="overlay-screen">
+        <div class="slaughter-card">
+            <div class="slaughter-instruction" id="slaughterInstruction">اضغط السيف عشان ندبح الدبيحه</div>
+            
+            <div class="slaughter-theater" id="slaughterTheater">
+                <div class="lamb-container">
+                    <img src="sheep_body.png" class="lamb-body" id="lambBody">
+                    <img src="sheep_head.png" class="lamb-head" id="lambHead">
+                </div>
+                <img src="sword.png" class="slaughter-sword" id="theaterSword" onclick="startSlaughterAnimation()">
+            </div>
+
+            <div class="meme-result-box" id="memeResultBox">
+                <img src="meme_selfie.png" class="meme-pic">
+                <div class="meme-congratulation">ممببروووكك دبحتي الدبييحهه</div>
+            </div>
+
+            <button class="back-btn-bottom-right" onclick="closeSlaughterPage()">عودة للرئيسية</button>
+        </div>
+    </div>
+
+    <audio id="bgMusic" src="background.mp3" loop preload="auto"></audio>
+    <audio id="sheepSound" src="sheep_sound.mp3" preload="auto"></audio>
+
+    <script>
+        const bgAudio = document.getElementById('bgMusic');
+        const sheepAudio = document.getElementById('sheepSound');
+
+        function initExperience() {
+            document.getElementById('startAlert').style.display = 'none';
+            document.getElementById('mainScreen').classList.remove('blur');
+            
+            bgAudio.currentTime = 0;
+            bgAudio.play().then(() => {
+                console.log("تم بدء تشغيل أغنية الخلفية الكبرى بنجاح");
+            }).catch(e => {
+                console.log("خطأ حظر التشغيل التلقائي من المتصفح", e);
+            });
+        }
+
+        function openLayer(id) {
+            document.getElementById(id).style.display = 'flex';
+            document.getElementById('mainScreen').classList.add('blur');
+        }
+
+        function closeLayer(id) {
+            document.getElementById(id).style.display = 'none';
+            document.getElementById('mainScreen').classList.remove('blur');
+        }
+
+        // السيف الأول: ينقلك لصفحة الخروف ويقوم بإطفاء أغنية الخلفية فوراً بطلبك
+        function openSlaughterPage() {
+            openLayer('slaughterUI');
+            document.getElementById('slaughterTheater').classList.remove('theater-slaughtered');
+            document.getElementById('theaterSword').classList.remove('sword-attacking');
+            document.getElementById('theaterSword').style.display = 'block';
+            document.getElementById('memeResultBox').style.display = 'none';
+            document.getElementById('slaughterInstruction').style.display = 'block';
+            
+            // بطلبك: إيقاف أغنية الخلفية تماماً عند الضغط على السيف الأول
+            bgAudio.pause();
+        }
+
+        // عند الخروج والعودة للرئيسية يتم إيقاف صوت الخروف وإعادة تشغيل موسيقى الخلفية
+        function closeSlaughterPage() {
+            closeLayer('slaughterUI');
+            
+            // إيقاف صوت الخروف تماماً عند الخروج
+            sheepAudio.pause();
+            sheepAudio.currentTime = 0;
+
+            // إعادة تشغيل أغنية الخلفية الكبرى من البداية عند العودة للرئيسية
+            bgAudio.currentTime = 0;
+            bgAudio.play().catch(e => console.log("خطأ إعادة تشغيل الأغنية"));
+        }
+
+        // السيف الثاني: عند الضغط عليه يبدأ أنيميشن القطع وتشغيل صوت الخروف ومستحيل يطفي إلا لو طلعت
+        function startSlaughterAnimation() {
+            const sword = document.getElementById('theaterSword');
+            const theater = document.getElementById('slaughterTheater');
+            const memeBox = document.getElementById('memeResultBox');
+            const instruction = document.getElementById('slaughterInstruction');
+
+            sword.classList.add('sword-attacking');
+
+            // بطلبك: صوت الخروف يشتغل هنا فوراً مع السيف الثاني ولا يتوقف إلا عند الخروج
+            setTimeout(() => {
+                sheepAudio.currentTime = 0;
+                sheepAudio.play().catch(e => console.log("تشغيل صوت الخروف"));
+                theater.classList.add('theater-slaughtered');
+            }, 300);
+
+            setTimeout(() => {
+                sword.style.display = 'none';
+                instruction.style.display = 'none';
+                memeBox.style.display = 'flex';
+            }, 700);
+        }
+    </script>
+</body>
+</html>
